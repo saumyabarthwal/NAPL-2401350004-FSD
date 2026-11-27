@@ -1,0 +1,104 @@
+
+data class Student(
+    val name: String,
+    val age: Int?,
+    val courseName: String?
+)
+
+data class Course(
+    val name: String,
+    val fee: Int,
+    val instructor: String?
+)
+
+// Extension function 1
+fun Student.displayInfo(): String {
+    return "Student: $name | Age: ${age ?: "Not provided"} | Course: ${courseName ?: "Not registered"}"
+}
+
+// Extension function 2
+fun Course.discountedFee(discount: Int): Int {
+    return fee - (fee * discount / 100)
+}
+
+// DSL for course configuration
+class CourseBuilder {
+    var name: String = ""
+    var fee: Int = 0
+    var instructor: String? = null
+
+    fun build(): Course {
+        return Course(name, fee, instructor)
+    }
+}
+
+fun course(block: CourseBuilder.() -> Unit): Course {
+    val builder = CourseBuilder()
+    builder.block()
+    return builder.build()
+}
+
+fun main() {
+
+    // DSL configuration
+    val course1 = course {
+        name = "Kotlin"
+        fee = 5000
+        instructor = "Aman"
+    }
+
+    val course2 = course {
+        name = "Java"
+        fee = 4000
+        instructor = null
+    }
+
+    val course3 = course {
+        name = "Python"
+        fee = 6000
+        instructor = "Riya"
+    }
+
+    // Domain objects
+    val students = listOf(
+        Student("Rahul", 20, "Kotlin"),
+        Student("Priya", 21, "Java"),
+        Student("Aman", null, "Kotlin"),
+        Student("Riya", 19, "Python"),
+        Student("Neha", 20, null)
+    )
+
+    val courses = listOf(course1, course2, course3)
+
+    // map: extract student names
+    val studentNames = students.map { it.name }
+    println("Student Names: $studentNames")
+
+    // filter: students registered for Kotlin
+    val kotlinStudents = students.filter { it.courseName == "Kotlin" }
+    println("\nKotlin Students:")
+    kotlinStudents.forEach { println(it.displayInfo()) }
+
+    // reduce: calculate total course fees
+    val totalFees = courses.map { it.fee }.reduce { total, fee -> total + fee }
+    println("\nTotal Course Fees: $totalFees")
+
+    // groupBy: group students according to course
+    val groupedStudents = students.groupBy { it.courseName ?: "Not Registered" }
+    println("\nStudents Grouped by Course:")
+    groupedStudents.forEach { (course, studentList) ->
+        println("$course: ${studentList.map { it.name }}")
+    }
+
+    // Extension function: discounted fee
+    println("\nDiscounted Fees (10%):")
+    courses.forEach {
+        println("${it.name}: ${it.discountedFee(10)}")
+    }
+
+    // Null-safe instructor access
+    println("\nCourse Instructors:")
+    courses.forEach {
+        println("${it.name}: ${it.instructor ?: "Not Assigned"}")
+    }
+}

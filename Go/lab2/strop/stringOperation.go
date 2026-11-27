@@ -5,6 +5,8 @@ import "fmt"
 func PrintStr(s string) {
 	fmt.Println("String: ", s)
 }
+
+
 func CountVowels(st string) int {
 	count := 0
 

@@ -15,7 +15,6 @@ func main() {
 	fmt.Println("Factorial:", mathutil.Factorial(n))
 
 	var base, exponent int
-
 	fmt.Print("Enter base: ")
 	fmt.Scan(&base)
 

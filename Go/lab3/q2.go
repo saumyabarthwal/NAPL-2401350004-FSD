@@ -53,7 +53,6 @@ func main() {
 	// Modify structure using pointer
 
 	modifyStructure(student)
-
 	fmt.Println("Student details after modification:")
 	fmt.Println("Name:", student.Name)
 	fmt.Println("Age:", student.Age)
